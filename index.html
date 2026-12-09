@@ -120,11 +120,17 @@ footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;b
 .trust{padding:40px 0 0;text-align:center}
 .trust-title{color:var(--muted);font-size:14px;letter-spacing:.04em;margin-bottom:18px}
 .trust-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.trust-list{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.trust-track{display:flex;gap:14px;width:max-content;padding:6px 0;animation:trust-scroll 60s linear infinite}
-.trust-list:hover .trust-track{animation-play-state:paused}
-@keyframes trust-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
-@media(prefers-reduced-motion:reduce){.trust-list{mask-image:none;-webkit-mask-image:none;overflow-x:auto}.trust-track{animation:none}}
+.trust-wrap{position:relative}
+.trust-list{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.trust-list::-webkit-scrollbar{display:none}
+.trust-list.drag{cursor:grabbing}
+.trust-list.drag .chip{pointer-events:none}
+.trust-track{display:flex;gap:14px;width:max-content;padding:6px 0}
+.tarrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(20,20,27,.9);backdrop-filter:blur(6px);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.tarrow:hover{background:var(--accent2);border-color:var(--accent2)}
+.tarrow.l{left:4px}.tarrow.r{right:4px}
+@media(max-width:560px){.tarrow{width:34px;height:34px;font-size:20px}}
+
 .chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:136px;padding:18px 10px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:14px;transition:border-color .2s,transform .2s}
 .chip:hover{border-color:var(--accent2);transform:translateY(-3px)}
 .chip .pf{position:relative;width:72px;height:72px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#7c5cff,#ff5ca8)}
@@ -207,7 +213,11 @@ footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;b
 <div class="trust">
   <div class="wrap">
     <p class="trust-title">🤝 Ils nous ont fait confiance</p>
-    <div class="trust-list" id="trust"></div>
+    <div class="trust-wrap">
+      <button class="tarrow l" id="t-prev" aria-label="Voir les comptes précédents">‹</button>
+      <div class="trust-list" id="trust"></div>
+      <button class="tarrow r" id="t-next" aria-label="Voir les comptes suivants">›</button>
+    </div>
   </div>
 </div>
 
@@ -359,6 +369,40 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
   return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}"><img src="photos/${t.handle}.jpg" alt="@${t.handle}" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='photos/${t.handle}.png'}else{this.outerHTML='<span class=ph>${ini}</span>'}"></span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
+// Défilement automatique lent, que l'on peut reprendre à la main (glisser, flèches, molette horizontale, doigt)
+(function(){
+  const list = document.getElementById("trust"), track = list.firstElementChild;
+  const SPEED = 22;                                   // pixels par seconde
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = track.children.length/2;
+  const half = () => track.children[N].offsetLeft - track.children[0].offsetLeft;
+  let pos = 0, paused = reduce, hold = 0, last = 0, hovering = false, dragging = false;
+  const wrap = () => { const h = half(); if(h<=0) return; if(list.scrollLeft >= h) list.scrollLeft -= h; else if(list.scrollLeft <= 0) list.scrollLeft += h; };
+  const pause = ms => { hold = performance.now() + ms; };
+  function tick(t){
+    const dt = Math.min(t-(last||t), 50)/1000; last = t;
+    const idle = !hovering && !dragging && t > hold && !reduce;
+    if(idle){ pos += SPEED*dt; const h = half(); if(h>0 && pos>=h) pos -= h; list.scrollLeft = pos; }
+    else { wrap(); pos = list.scrollLeft; }
+    requestAnimationFrame(tick);
+  }
+  list.scrollLeft = half(); pos = list.scrollLeft;   // on démarre sur la 2e série pour pouvoir aussi aller vers la gauche
+  requestAnimationFrame(tick);
+  list.addEventListener("mouseenter", () => hovering = true);
+  list.addEventListener("mouseleave", () => hovering = false);
+  ["touchstart","wheel"].forEach(e => list.addEventListener(e, () => pause(3000), {passive:true}));
+  list.addEventListener("touchend", () => pause(3000), {passive:true});
+  // glisser à la souris
+  let sx = 0, sl = 0, moved = false;
+  list.addEventListener("pointerdown", e => { if(e.pointerType!=="mouse") return; dragging = true; moved = false; sx = e.clientX; sl = list.scrollLeft; });
+  addEventListener("pointermove", e => { if(!dragging) return; const dx = e.clientX - sx; if(Math.abs(dx)>5){ moved = true; list.classList.add("drag"); } list.scrollLeft = sl - dx; });
+  addEventListener("pointerup", () => { if(!dragging) return; dragging = false; list.classList.remove("drag"); pause(3000); });
+  list.addEventListener("click", e => { if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  // flèches
+  const step = () => Math.max(220, list.clientWidth*0.6);
+  document.getElementById("t-prev").onclick = () => { pause(4000); list.scrollBy({left:-step(), behavior:"smooth"}); };
+  document.getElementById("t-next").onclick = () => { pause(4000); list.scrollBy({left: step(), behavior:"smooth"}); };
+})();
 const sections = {};
 const labels = {reels:"Reel", ads:"Pub", youtube:"Format long"};
 document.querySelectorAll("[data-section]").forEach(box=>{
