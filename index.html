@@ -133,11 +133,15 @@ footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;b
 .modal .box.enter{animation:boxin 1s cubic-bezier(.16,1,.3,1) both}
 .modal .box.swapn{animation:boxn .75s cubic-bezier(.16,1,.3,1) both}
 .modal .box.swapp{animation:boxp .75s cubic-bezier(.16,1,.3,1) both}
+.modal .box.swapd{animation:boxd 1.1s cubic-bezier(.16,1,.3,1) backwards}
+.modal .box.swapu{animation:boxu 1.1s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes boxd{from{opacity:0;filter:blur(18px);transform:perspective(1200px) translateY(-170px) translateZ(-220px) rotateX(-32deg) scale(.86)}55%{opacity:1}to{opacity:1;filter:blur(0);transform:perspective(1200px) translateY(0) translateZ(0) rotateX(0) scale(1)}}
+@keyframes boxu{from{opacity:0;filter:blur(18px);transform:perspective(1200px) translateY(170px) translateZ(-220px) rotateX(32deg) scale(.86)}55%{opacity:1}to{opacity:1;filter:blur(0);transform:perspective(1200px) translateY(0) translateZ(0) rotateX(0) scale(1)}}
 @keyframes mfade{from{background:rgba(0,0,0,0);backdrop-filter:blur(0)}to{background:rgba(0,0,0,.88);backdrop-filter:blur(7px)}}
 @keyframes boxin{from{opacity:0;transform:perspective(1200px) translateY(90px) translateZ(-260px) rotateX(26deg) rotateY(-16deg) scale(.82)}55%{opacity:1}to{opacity:1;transform:perspective(1200px) translateY(0) translateZ(0) rotateX(0) rotateY(0) scale(1)}}
 @keyframes boxn{from{opacity:0;transform:perspective(1200px) translateX(150px) translateZ(-180px) rotateY(-38deg) scale(.86)}to{opacity:1;transform:perspective(1200px) translateX(0) translateZ(0) rotateY(0) scale(1)}}
 @keyframes boxp{from{opacity:0;transform:perspective(1200px) translateX(-150px) translateZ(-180px) rotateY(38deg) scale(.86)}to{opacity:1;transform:perspective(1200px) translateX(0) translateZ(0) rotateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.modal.open,.modal .box.enter,.modal .box.swapn,.modal .box.swapp{animation:none}}
+@media(prefers-reduced-motion:reduce){.modal.open,.modal .box.enter,.modal .box.swapn,.modal .box.swapp,.modal .box.swapd,.modal .box.swapu{animation:none}}
 .modal .box{width:min(960px,100%);position:relative}
 .modal .frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
 .modal iframe,.modal video{width:100%;height:100%;border:0}
@@ -528,7 +532,7 @@ document.querySelectorAll("[data-section]").forEach(box=>{
 
 const modal = document.getElementById("modal"), frame = document.getElementById("frame"), mbox = modal.querySelector(".box");
 let cur = {key:null, idx:0};
-function openModal(key, idx, dir){
+function openModal(key, idx, dir, cross){
   const list = sections[key]; if(!list||!list.length) return;
   cur = {key, idx:(idx+list.length)%list.length};
   const p = list[cur.idx], el = p._el;
@@ -537,16 +541,27 @@ function openModal(key, idx, dir){
   else { frame.className="frame v"; frame.innerHTML = `<video src="${p.src}" controls autoplay playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"></video>`;
     const mv = frame.querySelector("video"); const pr = mv.play(); if(pr && pr.catch) pr.catch(()=>{ mv.muted = true; mv.play().catch(()=>{}); }); }
   const vid = frame.querySelector("video");
-  if(vid && list.length>1) vid.onended = () => go(1);   // enchaîne automatiquement la vidéo suivante
-  document.getElementById("count").textContent = (cur.idx+1) + " / " + list.length;
-  const multi = list.length>1;
+  if(vid && Object.values(sections).reduce((a,l)=>a+l.length,0) > 1) vid.onended = () => go(1);   // enchaîne automatiquement la vidéo suivante
+  document.getElementById("count").textContent = (LABELS[key]||"") + " · " + (cur.idx+1) + " / " + list.length;
+  const multi = Object.values(sections).reduce((a,l)=>a+l.length,0) > 1;
   document.getElementById("prev").style.display = document.getElementById("next").style.display = multi ? "" : "none";
   const wasOpen = modal.classList.contains("open");
   modal.classList.add("open");
-  mbox.classList.remove("enter","swapn","swapp"); void mbox.offsetWidth;          // relance l'animation 3D
-  mbox.classList.add(!wasOpen ? "enter" : dir<0 ? "swapp" : "swapn");
+  mbox.classList.remove("enter","swapn","swapp","swapd","swapu"); void mbox.offsetWidth;          // relance l'animation 3D
+  mbox.classList.add(!wasOpen ? "enter" : cross ? (dir<0 ? "swapu" : "swapd") : dir<0 ? "swapp" : "swapn");
 }
-const go = d => { if(modal.classList.contains("open")) openModal(cur.key, cur.idx+d, d); };
+const LABELS = {ads:"Ads", youtube:"Formats longs", reels:"Reels"};
+const go = d => {
+  if(!modal.classList.contains("open")) return;
+  const n = cur.idx + d, list = sections[cur.key];
+  if(n >= 0 && n < list.length) return openModal(cur.key, n, d);
+  // fin (ou début) de la section : on passe directement à la section suivante (ou précédente)
+  const keys = Object.keys(sections).filter(k => sections[k].length);
+  if(keys.length < 2) return openModal(cur.key, n, d);
+  const k = keys[(keys.indexOf(cur.key) + (d > 0 ? 1 : -1) + keys.length) % keys.length];
+  openModal(k, d > 0 ? 0 : sections[k].length - 1, d, true);
+  const sec = document.getElementById(k); if(sec) sec.scrollIntoView({block:"start"});   // la page derrière suit
+};
 let busy = false;                                   // laisse le son se jouer en entier avant d'ouvrir / changer de vidéo
 const after = (fn, ms=250) => { if(busy) return; busy = true; setTimeout(() => { busy = false; fn(); }, ms); };
 document.getElementById("next").onclick = () => { if(busy) return; clic(); after(() => go(1)); };
