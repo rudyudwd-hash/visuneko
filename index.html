@@ -557,8 +557,10 @@ const go = d => {
   if(n >= 0 && n < list.length) return openModal(cur.key, n, d);
   // fin (ou début) de la section : on passe directement à la section suivante (ou précédente)
   const keys = Object.keys(sections).filter(k => sections[k].length);
-  if(keys.length < 2) return openModal(cur.key, n, d);
-  const k = keys[(keys.indexOf(cur.key) + (d > 0 ? 1 : -1) + keys.length) % keys.length];
+  const i = keys.indexOf(cur.key) + (d > 0 ? 1 : -1);
+  if(i >= keys.length) return closeModal();         // toute dernière vidéo : on ferme
+  if(i < 0) return;                                  // toute première vidéo : rien avant
+  const k = keys[i];
   openModal(k, d > 0 ? 0 : sections[k].length - 1, d, true);
   const sec = document.getElementById(k); if(sec) sec.scrollIntoView({block:"start"});   // la page derrière suit
 };
