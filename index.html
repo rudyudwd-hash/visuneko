@@ -415,13 +415,13 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
 // Petit son à chaque lancement de vidéo et à chaque « vidéo suivante / précédente »
-const sons = {};
+const sons = {}, SONS_V = 3;        // changer ce numéro force les navigateurs à recharger les sons
 function son(nom){ try{
-  const src = sons[nom] || (sons[nom] = Object.assign(new Audio("sounds/"+nom+".mp3"),{preload:"auto"}));
+  const src = sons[nom] || (sons[nom] = Object.assign(new Audio("sounds/"+nom+".mp3?v="+SONS_V),{preload:"auto"}));
   const a = src.cloneNode(); a.volume = .7; const p = a.play(); if(p && p.catch) p.catch(()=>{});
 }catch(e){} }
 const clic = () => son("clic"), ferme = () => son("ferme"), decouvrir = () => son("decouvrir");
-["clic","ferme","decouvrir"].forEach(n => { sons[n] = Object.assign(new Audio("sounds/"+n+".mp3"),{preload:"auto"}); });
+["clic","ferme","decouvrir"].forEach(n => { sons[n] = Object.assign(new Audio("sounds/"+n+".mp3?v="+SONS_V),{preload:"auto"}); });
 
 // Carillon quand on clique sur « Voir les réalisations »
 document.querySelectorAll('a[href="#ads"]').forEach(a => a.addEventListener("click", decouvrir));
