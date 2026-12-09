@@ -17,18 +17,18 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
 section{padding:84px 0}
 .has-cat{position:relative;overflow-x:clip}
-.cat-lane{position:relative;height:84px;margin:6px 0 4px;pointer-events:none}
-.walker{position:absolute;left:0;bottom:0;width:130px;height:80px;opacity:0;will-change:transform;overflow:visible}
+.cat-lane{position:relative;height:62px;margin:4px 0 4px;pointer-events:none}
+.walker{position:absolute;left:0;bottom:0;width:96px;height:58px;opacity:0;will-change:transform;overflow:visible}
 .walker.go{opacity:1}
-.walker .leg{transform-box:fill-box;transform-origin:50% 8%;animation:step .62s ease-in-out infinite alternate;animation-play-state:paused}
+.walker .leg{transform-box:fill-box;transform-origin:50% 8%;animation:step .56s ease-in-out infinite alternate;animation-play-state:paused}
 .walker .near.b,.walker .far.f{animation-direction:alternate-reverse}
 .walker .tail{transform-box:fill-box;transform-origin:100% 100%;animation:sway .62s ease-in-out infinite alternate;animation-play-state:paused}
 .walker .bob{animation:bob .31s ease-in-out infinite alternate;animation-play-state:paused}
 .walker.go .leg,.walker.go .tail,.walker.go .bob{animation-play-state:running}
-@keyframes step{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes step{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
 @keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
-@media(max-width:720px){.walker{width:100px;height:62px}.cat-lane{height:66px}}
+@media(max-width:720px){.walker{width:76px;height:46px}.cat-lane{height:50px}}
 @media(prefers-reduced-motion:reduce){.cat-lane{display:none}}
 h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
 h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
@@ -241,16 +241,17 @@ footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;b
     <h2>Nos Ads 9:16 verticaux qui donnent envie</h2>
     <p class="sub">Des pubs au format vertical 9:16, pensées pour les Reels, TikTok et les Stories.</p>
     <div class="cat-lane" aria-hidden="true">
-      <svg class="walker" viewBox="0 0 130 80" width="130" height="80">
+      <svg class="walker" viewBox="0 0 120 72" width="96" height="58">
         <g class="bob">
-          <path class="tail" d="M26 38 C6 38 2 16 14 9" fill="none" stroke="#7c5cff" stroke-width="8" stroke-linecap="round"/>
-          <rect class="leg far b" x="30" y="50" width="9" height="26" rx="4.5" fill="#5b3de2"/>
-          <rect class="leg far f" x="78" y="50" width="9" height="26" rx="4.5" fill="#5b3de2"/>
-          <ellipse cx="58" cy="42" rx="37" ry="19" fill="#7c5cff"/>
-          <rect class="leg near b" x="38" y="50" width="9" height="26" rx="4.5" fill="#9a82ff"/>
-          <rect class="leg near f" x="70" y="50" width="9" height="26" rx="4.5" fill="#9a82ff"/>
-          <circle cx="100" cy="32" r="16" fill="#7c5cff"/>
-          <path d="M88 22 L90 5 L103 16 Z M109 16 L121 8 L117 27 Z" fill="#7c5cff" stroke="#7c5cff" stroke-width="3" stroke-linejoin="round"/>
+          <path class="tail" d="M26 36 C8 38 4 20 13 11 C17 7 22 9 20 14" fill="none" stroke="#7c5cff" stroke-width="6" stroke-linecap="round"/>
+          <rect class="leg far b" x="27" y="44" width="6.5" height="25" rx="3.2" fill="#5b3de2"/>
+          <rect class="leg far f" x="69" y="44" width="6.5" height="25" rx="3.2" fill="#5b3de2"/>
+          <path d="M24 36 C24 26 40 24 56 25 C70 25 80 22 84 20 L90 34 C84 44 70 47 54 47 C36 47 24 45 24 36 Z" fill="#7c5cff"/>
+          <rect class="leg near b" x="35" y="44" width="6.5" height="25" rx="3.2" fill="#a893ff"/>
+          <rect class="leg near f" x="77" y="44" width="6.5" height="25" rx="3.2" fill="#a893ff"/>
+          <circle cx="90" cy="21" r="12" fill="#7c5cff"/>
+          <path d="M80 14 L82 2 L91 10 Z M91 10 L99 2 L101 15 Z" fill="#7c5cff" stroke="#7c5cff" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="95" cy="20" r="2" fill="#fff"/>
         </g>
       </svg>
     </div>
