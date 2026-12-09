@@ -25,7 +25,7 @@ h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
 nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,11,15,.7);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
 .logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
-.logo span{color:var(--accent2)}
+.logo img{display:block;height:28px;width:auto}
 nav .links{display:flex;gap:26px;align-items:center;font-size:14px;color:var(--muted)}
 nav .links a:hover{color:#fff}
 
@@ -189,7 +189,7 @@ footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;b
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="logo">Visu<span>'Neko</span></a>
+    <a href="#top" class="logo" aria-label="Visu'Neko"><img src="logo/logo-nav.svg" alt="Visu'Neko" width="141" height="26"></a>
     <div class="links">
       <a href="#ads">Pubs</a>
       <a href="#youtube">Formats longs</a>
