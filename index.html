@@ -2,7 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visu'Neko | Montage de Reels, pubs et vidéos longues">
+<meta property="og:description" content="Vos vidéos méritent d'être regardées jusqu'au bout. Découvrez nos réalisations.">
+<meta property="og:image" content="https://rudyudwd-hash.github.io/visuneko/logo/apercu.jpg">
+<meta property="og:url" content="https://rudyudwd-hash.github.io/visuneko/">
+<meta name="twitter:card" content="summary">
 <title>Visu'Neko | Montage de Reels, pubs et vidéos longues</title>
 <meta name="description" content="Visu'Neko monte vos Reels, vos pubs verticales et vos vidéos longues. Regardez nos réalisations et écrivez-nous sur WhatsApp.">
 <style>
@@ -15,6 +22,12 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.iab nav,.iab .tarrow,.iab .thumb .play,.iab .navbtn{backdrop-filter:none;-webkit-backdrop-filter:none}
+.iab nav{background:rgba(11,11,15,.96)}
+.iabtip{position:fixed;left:12px;right:84px;bottom:max(14px,env(safe-area-inset-bottom));z-index:70;background:#1a1a24;border:1px solid var(--line);border-radius:14px;padding:11px 36px 11px 14px;font-size:13px;line-height:1.4;color:#d8d8e2;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+.iab .iabtip.show{display:block}
+.iabtip button{position:absolute;top:4px;right:6px;width:28px;height:28px;border:0;background:none;color:#9a9aab;font-size:20px;cursor:pointer}
 section{padding:84px 0}
 .has-cat{position:relative;overflow-x:clip}
 .cat-lane{position:relative;height:72px;margin:4px 0 4px;pointer-events:none}
@@ -106,12 +119,12 @@ nav .links a:hover{color:#fff}
 footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
 /* FLOATING WA */
-.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 30px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 30px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
 .fab svg{width:32px;height:32px;fill:#06210f}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 
 /* MODAL */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;place-items:center;padding:20px}
+.modal{position:fixed;inset:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:rgba(0,0,0,.88);z-index:100;display:none;place-items:center;padding:20px}
 .modal.open{display:grid}
 .modal .box{width:min(960px,100%);position:relative}
 .modal .frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
@@ -315,6 +328,7 @@ footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;b
 
 <footer>© <span id="y"></span> Visu'Neko</footer>
 
+<div class="iabtip" id="iabtip" role="note">Pour une lecture plus fluide, touchez <b>⋯</b> en haut à droite puis <b>Ouvrir dans le navigateur</b>.<button type="button" aria-label="Fermer">×</button></div>
 <a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
 <div class="modal" id="modal">
@@ -398,6 +412,16 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
   return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}"><img src="photos/${t.handle}.jpg" alt="@${t.handle}" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='photos/${t.handle}.png'}else{this.outerHTML='<span class=ph>${ini}</span>'}"></span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
+// Navigateur intégré d'Instagram / Facebook : allège la page et propose d'ouvrir dans le navigateur
+(function(){
+  if(!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent)) return;
+  document.documentElement.classList.add("iab");
+  const tip = document.getElementById("iabtip"); if(!tip) return;
+  try{ if(sessionStorage.getItem("iabtip")) return; }catch(e){}
+  setTimeout(()=>{ tip.classList.add("show"); setTimeout(()=>tip.classList.remove("show"),9000); },2500);
+  tip.querySelector("button").onclick = () => { tip.classList.remove("show"); try{ sessionStorage.setItem("iabtip","1"); }catch(e){} };
+})();
+
 // Petit chat violet qui traverse la page de gauche à droite quand on arrive sur « Nos Ads »
 (function(){
   const lane = document.querySelector(".cat-lane"); if(!lane) return;
@@ -482,7 +506,8 @@ function openModal(key, idx){
   const p = list[cur.idx], el = p._el;
   mbox.classList.toggle("vert", key==="reels" || !!(el && el.classList.contains("vert")));
   if(p.type==="youtube"){ frame.className="frame"; frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`; }
-  else { frame.className="frame v"; frame.innerHTML = `<video src="${p.src}" controls autoplay playsinline></video>`; }
+  else { frame.className="frame v"; frame.innerHTML = `<video src="${p.src}" controls autoplay playsinline></video>`;
+    const mv = frame.querySelector("video"); const pr = mv.play(); if(pr && pr.catch) pr.catch(()=>{ mv.muted = true; mv.play().catch(()=>{}); }); }
   const vid = frame.querySelector("video");
   if(vid && list.length>1) vid.onended = () => go(1);   // enchaîne automatiquement la vidéo suivante
   document.getElementById("count").textContent = (cur.idx+1) + " / " + list.length;
