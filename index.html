@@ -463,7 +463,7 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
 // Petit son à chaque lancement de vidéo et à chaque « vidéo suivante / précédente »
-const sons = {}, SONS_V = 3, VOL = {decouvrir:.3};   // « Voir les réalisations » et carte WhatsApp : son plus discret        // changer ce numéro force les navigateurs à recharger les sons
+const sons = {}, SONS_V = 3, VOL = {decouvrir:.14};   // « Voir les réalisations » et carte WhatsApp : son plus discret        // changer ce numéro force les navigateurs à recharger les sons
 function son(nom){ try{
   const src = sons[nom] || (sons[nom] = Object.assign(new Audio("sounds/"+nom+".mp3?v="+SONS_V),{preload:"auto"}));
   const a = src.cloneNode(); a.volume = VOL[nom] ?? .7; const p = a.play(); if(p && p.catch) p.catch(()=>{});
