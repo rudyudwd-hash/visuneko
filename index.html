@@ -414,6 +414,10 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
   return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}"><img src="photos/${t.handle}.jpg" alt="@${t.handle}" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='photos/${t.handle}.png'}else{this.outerHTML='<span class=ph>${ini}</span>'}"></span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
+// Petit son à chaque lancement de vidéo et à chaque « vidéo suivante / précédente »
+const clicSrc = new Audio("sounds/clic.mp3"); clicSrc.preload = "auto"; clicSrc.volume = .7;
+function clic(){ try{ const a = clicSrc.cloneNode(); a.volume = .7; const p = a.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){} }
+
 // Dissuade le téléchargement des vidéos (pas de menu clic droit / appui long, pas de bouton télécharger)
 document.addEventListener("contextmenu", e => { if(e.target.closest && e.target.closest("video,.thumb,.box,.frame")) e.preventDefault(); });
 document.addEventListener("dragstart", e => { if(e.target.tagName === "VIDEO") e.preventDefault(); });
@@ -499,7 +503,7 @@ document.querySelectorAll("[data-section]").forEach(box=>{
     if(v){ v.addEventListener("loadedmetadata",()=>{ if(v.videoHeight>v.videoWidth) el.classList.add("vert"); else if(v.videoHeight===v.videoWidth) el.classList.add("sq"); });
       el.onmouseenter=()=>{v.play().catch(()=>{});el.querySelector(".play").style.opacity=0}; el.onmouseleave=()=>{v.pause();v.currentTime=.6;el.querySelector(".play").style.opacity=1}; }
     p._el = el;
-    el.onclick = () => openModal(key, list.indexOf(p));
+    el.onclick = () => { clic(); openModal(key, list.indexOf(p)); };
     box.appendChild(el);
   });
 });
@@ -522,15 +526,15 @@ function openModal(key, idx){
   modal.classList.add("open");
 }
 const go = d => { if(modal.classList.contains("open")) openModal(cur.key, cur.idx+d); };
-document.getElementById("next").onclick = () => go(1);
-document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => { clic(); go(1); };
+document.getElementById("prev").onclick = () => { clic(); go(-1); };
 function closeModal(){ modal.classList.remove("open"); frame.innerHTML=""; }
 document.getElementById("close").onclick = closeModal;
 modal.onclick = e => { if(e.target===modal || e.target.classList.contains("stage")) closeModal(); };
 addEventListener("keydown", e => {
   if(e.key==="Escape") closeModal();
-  else if(e.key==="ArrowRight") go(1);
-  else if(e.key==="ArrowLeft") go(-1);
+  else if(e.key==="ArrowRight"){ clic(); go(1); }
+  else if(e.key==="ArrowLeft"){ clic(); go(-1); }
 });
 </script>
 </body>
