@@ -420,8 +420,11 @@ function son(nom){ try{
   const src = sons[nom] || (sons[nom] = Object.assign(new Audio("sounds/"+nom+".mp3"),{preload:"auto"}));
   const a = src.cloneNode(); a.volume = .7; const p = a.play(); if(p && p.catch) p.catch(()=>{});
 }catch(e){} }
-const clic = () => son("clic"), ferme = () => son("ferme");
-["clic","ferme"].forEach(n => { sons[n] = Object.assign(new Audio("sounds/"+n+".mp3"),{preload:"auto"}); });
+const clic = () => son("clic"), ferme = () => son("ferme"), decouvrir = () => son("decouvrir");
+["clic","ferme","decouvrir"].forEach(n => { sons[n] = Object.assign(new Audio("sounds/"+n+".mp3"),{preload:"auto"}); });
+
+// Carillon quand on clique sur « Voir les réalisations »
+document.querySelectorAll('a[href="#ads"]').forEach(a => a.addEventListener("click", decouvrir));
 
 // Dissuade le téléchargement des vidéos (pas de menu clic droit / appui long, pas de bouton télécharger)
 document.addEventListener("contextmenu", e => { if(e.target.closest && e.target.closest("video,.thumb,.box,.frame")) e.preventDefault(); });
