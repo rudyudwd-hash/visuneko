@@ -415,8 +415,13 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
 // Petit son à chaque lancement de vidéo et à chaque « vidéo suivante / précédente »
-const clicSrc = new Audio("sounds/clic.mp3"); clicSrc.preload = "auto"; clicSrc.volume = .7;
-function clic(){ try{ const a = clicSrc.cloneNode(); a.volume = .7; const p = a.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){} }
+const sons = {};
+function son(nom){ try{
+  const src = sons[nom] || (sons[nom] = Object.assign(new Audio("sounds/"+nom+".mp3"),{preload:"auto"}));
+  const a = src.cloneNode(); a.volume = .7; const p = a.play(); if(p && p.catch) p.catch(()=>{});
+}catch(e){} }
+const clic = () => son("clic"), ferme = () => son("ferme");
+["clic","ferme"].forEach(n => { sons[n] = Object.assign(new Audio("sounds/"+n+".mp3"),{preload:"auto"}); });
 
 // Dissuade le téléchargement des vidéos (pas de menu clic droit / appui long, pas de bouton télécharger)
 document.addEventListener("contextmenu", e => { if(e.target.closest && e.target.closest("video,.thumb,.box,.frame")) e.preventDefault(); });
@@ -528,7 +533,7 @@ function openModal(key, idx){
 const go = d => { if(modal.classList.contains("open")) openModal(cur.key, cur.idx+d); };
 document.getElementById("next").onclick = () => { clic(); go(1); };
 document.getElementById("prev").onclick = () => { clic(); go(-1); };
-function closeModal(){ modal.classList.remove("open"); frame.innerHTML=""; }
+function closeModal(){ if(modal.classList.contains("open")) ferme(); modal.classList.remove("open"); frame.innerHTML=""; }
 document.getElementById("close").onclick = closeModal;
 modal.onclick = e => { if(e.target===modal || e.target.classList.contains("stage")) closeModal(); };
 addEventListener("keydown", e => {
