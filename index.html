@@ -28,6 +28,8 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .iabtip{position:fixed;left:12px;right:84px;bottom:max(14px,env(safe-area-inset-bottom));z-index:70;background:#1a1a24;border:1px solid var(--line);border-radius:14px;padding:11px 36px 11px 14px;font-size:13px;line-height:1.4;color:#d8d8e2;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
 .iab .iabtip.show{display:block}
 .iabtip button{position:absolute;top:4px;right:6px;width:28px;height:28px;border:0;background:none;color:#9a9aab;font-size:20px;cursor:pointer}
+video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.thumb video{pointer-events:none}
 section{padding:84px 0}
 .has-cat{position:relative;overflow-x:clip}
 .cat-lane{position:relative;height:72px;margin:4px 0 4px;pointer-events:none}
@@ -412,6 +414,10 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
   return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}"><img src="photos/${t.handle}.jpg" alt="@${t.handle}" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='photos/${t.handle}.png'}else{this.outerHTML='<span class=ph>${ini}</span>'}"></span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
+// Dissuade le téléchargement des vidéos (pas de menu clic droit / appui long, pas de bouton télécharger)
+document.addEventListener("contextmenu", e => { if(e.target.closest && e.target.closest("video,.thumb,.box,.frame")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if(e.target.tagName === "VIDEO") e.preventDefault(); });
+
 // Navigateur intégré d'Instagram / Facebook : allège la page et propose d'ouvrir dans le navigateur
 (function(){
   if(!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent)) return;
@@ -487,7 +493,7 @@ document.querySelectorAll("[data-section]").forEach(box=>{
     const el = document.createElement("div"); el.className="item";
     const media = p.type==="youtube"
       ? `<div class="thumb" style="background-image:url(https://img.youtube.com/vi/${p.id}/hqdefault.jpg)"><div class="play"></div></div>`
-      : `<div class="thumb"><video src="${p.src}#t=0.6" muted loop playsinline preload="metadata"></video><div class="play"></div></div>`;
+      : `<div class="thumb"><video src="${p.src}#t=0.6" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"></video><div class="play"></div></div>`;
     el.innerHTML = media + `<div class="info"><small>${labels[key]}</small>${m.handle?`<div class="credit">Réalisation pour : <a href="${m.platform==="tiktok"?"https://www.tiktok.com/@":"https://instagram.com/"}${m.handle}" target="_blank" rel="noopener" onclick="event.stopPropagation()">@${m.handle}</a>${m.followers?` · ${m.followers} sur TikTok`:""}</div>`:""}</div>`;
     const v = el.querySelector("video");
     if(v){ v.addEventListener("loadedmetadata",()=>{ if(v.videoHeight>v.videoWidth) el.classList.add("vert"); else if(v.videoHeight===v.videoWidth) el.classList.add("sq"); });
@@ -506,7 +512,7 @@ function openModal(key, idx){
   const p = list[cur.idx], el = p._el;
   mbox.classList.toggle("vert", key==="reels" || !!(el && el.classList.contains("vert")));
   if(p.type==="youtube"){ frame.className="frame"; frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`; }
-  else { frame.className="frame v"; frame.innerHTML = `<video src="${p.src}" controls autoplay playsinline></video>`;
+  else { frame.className="frame v"; frame.innerHTML = `<video src="${p.src}" controls autoplay playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"></video>`;
     const mv = frame.querySelector("video"); const pr = mv.play(); if(pr && pr.catch) pr.catch(()=>{ mv.muted = true; mv.play().catch(()=>{}); }); }
   const vid = frame.querySelector("video");
   if(vid && list.length>1) vid.onended = () => go(1);   // enchaîne automatiquement la vidéo suivante
