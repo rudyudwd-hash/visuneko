@@ -559,7 +559,7 @@ const go = d => {
   const keys = Object.keys(sections).filter(k => sections[k].length);
   const i = keys.indexOf(cur.key) + (d > 0 ? 1 : -1);
   if(i >= keys.length) return closeModal();         // toute dernière vidéo : on ferme
-  if(i < 0) return;                                  // toute première vidéo : rien avant
+  if(i < 0) return closeModal();                    // toute première vidéo : on ferme aussi
   const k = keys[i];
   openModal(k, d > 0 ? 0 : sections[k].length - 1, d, true);
   const sec = document.getElementById(k); if(sec) sec.scrollIntoView({block:"start"});   // la page derrière suit
