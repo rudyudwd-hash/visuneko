@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visu'Neko | Montage de Reels, pubs et vidéos longues</title>
+<meta name="description" content="Visu'Neko monte vos Reels, vos pubs verticales et vos vidéos longues. Regardez nos réalisations et écrivez-nous sur WhatsApp.">
+<style>
+:root{
+  --bg:#0b0b0f; --card:#14141b; --line:#23232e; --text:#f3f3f6; --muted:#9a9aab;
+  --accent:#25D366; --accent2:#7c5cff; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.sub{color:var(--muted);max-width:560px;margin-bottom:40px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,11,15,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo span{color:var(--accent2)}
+nav .links{display:flex;gap:26px;align-items:center;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:#fff}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#06210f;font-weight:700;padding:15px 28px;border-radius:99px;font-size:16px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 30px rgba(37,211,102,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(37,211,102,.4)}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:#444}
+
+/* HERO */
+.hero{padding-top:170px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:700px;height:700px;left:50%;top:-250px;transform:translateX(-50%);background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%);z-index:-1}
+.hero h1{font-size:clamp(38px,7vw,76px);max-width:900px;margin:0 auto 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent2),#ff5ca8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto 34px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:48px;margin-top:64px;flex-wrap:wrap}
+.stats b{display:block;font-size:34px;letter-spacing:-.02em}
+.stats span{color:var(--muted);font-size:14px}
+
+/* PORTFOLIO */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:99px;cursor:pointer;font-size:14px;font-family:inherit}
+.filters button.on,.filters button:hover{color:#fff;border-color:var(--accent2);background:rgba(124,92,255,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s}
+.item:hover{transform:translateY(-5px);border-color:#3a3a4c}
+.thumb{aspect-ratio:16/9;position:relative;background-size:cover;background-position:center;display:grid;place-items:center}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .play{width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:2;transition:transform .2s}
+.item:hover .play{transform:scale(1.12)}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.item .info{padding:18px 20px}
+.item small{color:var(--accent2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.item h3{font-size:18px;margin:4px 0}
+.item p{color:var(--muted);font-size:14px}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.svc .ic{font-size:30px;margin-bottom:14px}
+.svc h3{font-size:19px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:15px}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{padding:26px;border-left:2px solid var(--accent2);background:linear-gradient(90deg,rgba(124,92,255,.08),transparent)}
+.step::before{counter-increment:s;content:"0" counter(s);color:var(--accent2);font-weight:800;font-size:14px}
+.step h3{font-size:18px;margin:6px 0}
+.step p{color:var(--muted);font-size:15px}
+
+/* FINAL CTA */
+.final{text-align:center;background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(37,211,102,.12));border:1px solid var(--line);border-radius:28px;padding:70px 26px}
+.final h2{font-size:clamp(28px,5vw,48px);max-width:700px;margin:0 auto 14px}
+.final p{color:var(--muted);margin-bottom:30px}
+.msgpreview{max-width:460px;margin:30px auto 0;background:#0e2a1c;border:1px solid #1d4a31;border-radius:16px 16px 16px 4px;padding:14px 18px;text-align:left;font-size:14px;color:#cfeedd;white-space:pre-line}
+.msgpreview small{display:block;color:#7fb897;margin-bottom:6px;font-size:12px}
+
+footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* FLOATING WA */
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 30px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
+.fab svg{width:32px;height:32px;fill:#06210f}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal .box{width:min(960px,100%);position:relative}
+.modal .frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.modal iframe,.modal video{width:100%;height:100%;border:0}
+.modal .close{position:absolute;top:-44px;right:0;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+.modal .mcta{text-align:center;margin-top:18px}
+
+@media(max-width:720px){nav .links a:not(.btn){display:none}section{padding:60px 0}.stats{gap:30px}}
+.grid.reels{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.grid.reels .thumb{aspect-ratio:9/16}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.thumb video{background:#000}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--radius);padding:40px;text-align:center;color:var(--muted)}
+.modal video{max-height:82vh;max-width:100%;display:block;margin:0 auto;border-radius:14px;background:#000}
+.modal .frame.v{aspect-ratio:auto;background:none;overflow:visible}
+.modal .box.vert{width:min(420px,100%)}
+.credit{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.credit a{color:#fff;font-weight:600;border-bottom:1px solid var(--accent2)}
+.credit a:hover{color:var(--accent2)}
+.item.vert .thumb{aspect-ratio:9/16}
+.item.sq .thumb{aspect-ratio:1/1}
+.grid.wide:has(.item.vert),.grid.wide:has(.item.sq){grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.trust{padding:40px 0 0;text-align:center}
+.trust-title{color:var(--muted);font-size:14px;letter-spacing:.04em;margin-bottom:18px}
+.trust-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;transition:border-color .2s,transform .2s}
+.chip:hover{border-color:var(--accent2);transform:translateY(-2px)}
+.chip .pf{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(135deg,#7c5cff,#ff5ca8)}
+.chip .pf.tt{background:linear-gradient(135deg,#25f4ee,#fe2c55)}
+.chip b{font-weight:600}
+.chip .num{color:var(--muted);padding-left:10px;border-left:1px solid var(--line)}
+.chip .num em{font-style:normal;color:#fff;font-weight:700}
+@media(max-width:560px){.chip{font-size:13px}}
+/* ADS + REELS : 3 vidéos par rangée (carrousel à faire défiler sur mobile) */
+.grid.ads,.grid.reels{grid-template-columns:repeat(3,minmax(0,290px));justify-content:center;gap:22px}
+.grid.ads .item .thumb,.grid.reels .item .thumb{aspect-ratio:9/16}
+.grid.ads .item.sq .thumb video{object-fit:contain}
+@media(max-width:820px){
+  .grid.ads,.grid.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:14px;margin:0 -22px;padding-left:22px;padding-right:22px;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+  .grid.ads .item,.grid.reels .item{flex:0 0 68%;max-width:290px;scroll-snap-align:center}
+  .grid.ads::-webkit-scrollbar,.grid.reels::-webkit-scrollbar{height:6px}
+  .grid.ads::-webkit-scrollbar-thumb,.grid.reels::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+}
+/* FORMATS LONGS : 4 vidéos par rangée (2 par rangée sur tablette, défilement sur mobile) */
+.grid.long{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.grid.long .item .info{padding:14px 16px}
+@media(max-width:980px){.grid.long{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .grid.long{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:14px;margin:0 -22px;padding-left:22px;padding-right:22px;-webkit-overflow-scrolling:touch}
+  .grid.long .item{flex:0 0 82%;scroll-snap-align:center}
+  .grid.long::-webkit-scrollbar{height:6px}
+  .grid.long::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+}
+/* Navigation dans la fenêtre vidéo */
+.modal .stage{display:flex;align-items:center;justify-content:center;gap:22px;width:100%}
+.modal .box{flex:0 1 960px;min-width:0}
+.modal .box.vert{flex:0 1 420px}
+.navbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.navbtn:hover{background:var(--accent2);border-color:var(--accent2);transform:scale(1.04)}
+.navbtn.prev{width:52px;height:52px;border-radius:50%;font-size:30px;line-height:1;flex:none}
+.navbtn.next{flex:none;width:176px;padding:20px 18px 18px;border-radius:22px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-align:left;background:linear-gradient(145deg,rgba(124,92,255,.32),rgba(255,92,168,.14));border-color:rgba(255,255,255,.18)}
+.navbtn.next .t{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.navbtn.next .arr{width:42px;height:42px;border-radius:50%;background:#fff;color:#0b0b0f;display:grid;place-items:center;font-size:20px;font-weight:800;transition:transform .2s}
+.navbtn.next:hover{background:linear-gradient(145deg,rgba(124,92,255,.55),rgba(255,92,168,.28));border-color:rgba(255,255,255,.35)}
+.navbtn.next:hover .arr{transform:translateX(5px)}
+.modal .mcta{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.modal .count{color:#aaa;font-size:14px}
+@media(max-width:1100px){
+  .modal .stage{flex-wrap:wrap;gap:12px}
+  .modal .box,.modal .box.vert{order:1;flex:1 1 100%;max-width:960px}
+  .modal .box.vert{max-width:420px}
+  .navbtn.prev{order:2;width:auto;height:auto;padding:12px 20px;border-radius:99px;font-size:22px}
+  .navbtn.next{order:3;width:auto;flex-direction:row;align-items:center;gap:14px;padding:10px 12px 10px 22px;border-radius:99px}
+  .navbtn.next .t{font-size:15px}
+  .navbtn.next .arr{width:36px;height:36px;font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Visu<span>'Neko</span></a>
+    <div class="links">
+      <a href="#ads">Pubs</a>
+      <a href="#youtube">Formats longs</a>
+      <a href="#reels">Reels</a>
+      <a href="#services">Services</a>
+      <a href="#process">Méthode</a>
+      <a class="btn sm" data-wa href="#" target="_blank" rel="noopener">Me contacter</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <span class="tag">🎬 Montage vidéo : Reels, pubs et formats longs</span>
+  <h1>Vos vidéos méritent d'être <em>regardées jusqu'au bout</em>.</h1>
+  <p>Visu'Neko monte vos Reels, vos pubs et vos vidéos longues à partir de vos rushs. Des créateurs de contenu nous font déjà confiance, regardez ce que ça donne.</p>
+  <div class="cta">
+    <a class="btn ghost" href="#ads">Voir les réalisations</a>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <p class="trust-title">🤝 Ils nous ont fait confiance</p>
+    <div class="trust-list" id="trust"></div>
+  </div>
+</div>
+
+<section id="ads">
+  <div class="wrap">
+    <span class="tag">📣 Publicités</span>
+    <h2>Nos Ads 9:16 verticaux qui donnent envie</h2>
+    <p class="sub">Des pubs au format vertical 9:16, pensées pour les Reels, TikTok et les Stories.</p>
+    <div class="grid ads" data-section="ads"></div>
+  </div>
+</section>
+
+<section id="youtube">
+  <div class="wrap">
+    <span class="tag">🎬 Formats horizontaux</span>
+    <h2>Nos formats longs</h2>
+    <p class="sub">Des vidéos horizontales pour YouTube et les pubs, avec un récit construit du début à la fin.</p>
+    <div class="grid long" data-section="youtube"></div>
+  </div>
+</section>
+
+<section id="reels">
+  <div class="wrap">
+    <span class="tag">📱 Format vertical</span>
+    <h2>Nos Reels dynamiques</h2>
+    <p class="sub">Des Reels au montage rythmé, pensés pour le format vertical des réseaux.</p>
+    <div class="grid reels" data-section="reels"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Un montage pensé pour votre plateforme</h2>
+    <p class="sub">Reels, pubs ou YouTube : on monte la vidéo selon l'endroit où elle sera regardée.</p>
+    <div class="services">
+      <div class="svc"><div class="ic">📱</div><h3>Reels / TikTok / Shorts</h3><p>Montage rythmé au format vertical, pour Instagram, TikTok et YouTube Shorts.</p></div>
+      <div class="svc"><div class="ic">▶️</div><h3>YouTube</h3><p>Montage de vidéos longues à partir de vos rushs, au format horizontal.</p></div>
+      <div class="svc"><div class="ic">📣</div><h3>Publicités</h3><p>Pubs courtes en format vertical ou horizontal, adaptées à l'endroit où elles passent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>Simple comme un message</h2>
+    <p class="sub">Du premier message à la vidéo finale, en 4 étapes.</p>
+    <div class="steps">
+      <div class="step"><h3>On échange</h3><p>Vous nous écrivez sur WhatsApp, le message est déjà prêt. On cadre votre projet ensemble.</p></div>
+      <div class="step"><h3>On fixe un créneau</h3><p>On vous propose un créneau pour en discuter, puis on confirme le prix et le délai.</p></div>
+      <div class="step"><h3>Montage</h3><p>On monte votre vidéo à partir de vos rushs et on vous envoie une première version.</p></div>
+      <div class="step"><h3>Vos retours</h3><p>Vous regardez la vidéo, vous nous dites ce qu'il faut changer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Votre prochaine vidéo commence par un message.</h2>
+      <p>Un clic, et la conversation s'ouvre sur WhatsApp avec le message déjà écrit. Il ne vous reste qu'à envoyer.</p>
+      <a class="btn" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Écrire sur WhatsApp</a>
+      <div class="msgpreview"><small>Message pré-rempli (modifiable) :</small><span id="preview"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Visu'Neko</footer>
+
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<div class="modal" id="modal">
+  <div class="stage">
+    <button class="navbtn prev" id="prev" aria-label="Vidéo précédente">‹</button>
+    <div class="box">
+      <button class="close" id="close" aria-label="Fermer">×</button>
+      <div class="frame" id="frame"></div>
+      <div class="mcta"><span class="count" id="count"></span><a class="btn" data-wa href="#" target="_blank" rel="noopener">Je veux la même vidéo 🚀</a></div>
+    </div>
+    <button class="navbtn next" id="next" aria-label="Voir la prochaine vidéo"><span class="t">Voir la prochaine vidéo</span><span class="arr">→</span></button>
+  </div>
+</div>
+
+<script src="videos.js"></script>
+<script>
+/* ✏️ Réglages : numéro WhatsApp + message pré-rempli. Les vidéos se gèrent dans les dossiers videos/ (voir update-videos.sh) */
+const CONFIG = {
+  whatsapp: "33767947711",
+  message:
+`Bonjour Visu'Neko 👋
+Vos prestations de montage vidéo m'intéressent, pouvez-vous me proposer un créneau pour qu'on en discute ?
+
+📌 Type de vidéo (Reel / YouTube / Pub…) :
+💬 Mon projet :
+
+Merci !`,
+  // Vidéos YouTube hébergées sur YouTube (optionnel) : ajoutez { type:"youtube", id:"XXXX", title:"..." }
+  youtubeLinks: [],
+  // Bandeau « Ils nous ont fait confiance » : abonnés relevés sur les profils publics le 09/12/2026 (à remettre à jour de temps en temps)
+  trust: [
+    { handle:"yori.btf",       platform:"tiktok",    followers:"445,9k" },
+    { handle:"loicbourget_",   platform:"instagram", followers:"240k" },
+    { handle:"mack.new",       platform:"instagram", followers:"221k" },
+    { handle:"thefrenchitch",  platform:"instagram", followers:"172k" },
+    { handle:"dangeloveparis", platform:"instagram", followers:"105k" },
+    { handle:"strykagram",     platform:"instagram", followers:"70k" },
+    { handle:"cafuel_10",      platform:"instagram", followers:"63,2k" },
+    { handle:"khaderbini",     platform:"instagram", followers:"57,5k" },
+    { handle:"myfitrace",      platform:"instagram", followers:"9,7k" }
+  ],
+  // Ordre d'affichage (par nom de fichier). Les vidéos non listées passent après, dans l'ordre alphabétique.
+  order: [
+    "long-1.mp4",
+    "long-2.mp4",
+    "long-3.mp4",
+    "long-4.mp4",
+    "long-5.mp4",
+    "long-6.mp4",
+    "long-7.mp4",
+    "long-8.mp4"
+  ],
+  // Réalisation pour : @pseudo (selon le nom du fichier). Pas de pseudo = aucun nom affiché.
+  meta: {
+    "reel-1.mp4": { handle:"mack.new" },
+    "ad-1.mp4": { handle:"thefrenchitch" },
+    "ad-2.mp4": { handle:"cafuel_10" },
+    "ad-3.mp4": { handle:"khaderbini" },
+    "ad-4.mp4": { handle:"loicbourget_" },
+    "ad-6.mp4": { handle:"yori.btf", platform:"tiktok", followers:"445,9k abonnés" },
+    "long-1.mp4": { handle:"thefrenchitch" },
+    "long-2.mp4": { handle:"dangeloveparis" },
+    "long-3.mp4": { handle:"strykagram" },
+    "long-4.mp4": { handle:"myfitrace" },
+    "long-6.mp4": { handle:"strykagram" }
+  }
+};
+
+const V = window.VIDEOS || {reels:[],ads:[],youtube:[]};
+V.youtube = [...(V.youtube||[]), ...CONFIG.youtubeLinks];
+
+const waUrl = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.message);
+document.querySelectorAll("[data-wa]").forEach(a => a.href = waUrl);
+document.getElementById("preview").textContent = CONFIG.message;
+document.getElementById("y").textContent = new Date().getFullYear();
+
+document.getElementById("trust").innerHTML = CONFIG.trust.map(t=>{
+  const tt = t.platform==="tiktok";
+  return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}">${tt?"TT":"IG"}</span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
+}).join("");
+const sections = {};
+const labels = {reels:"Reel", ads:"Pub", youtube:"Format long"};
+document.querySelectorAll("[data-section]").forEach(box=>{
+  const key = box.dataset.section;
+  const rank = p => { const i = CONFIG.order.indexOf((p.src||"").split("/").pop()); return i<0 ? 999 : i; };
+  const list = [...(V[key]||[])].sort((a,b)=>rank(a)-rank(b));
+  sections[key] = list;
+  if(!list.length){ box.innerHTML = '<div class="empty">Nos réalisations arrivent bientôt ✨</div>'; return; }
+  list.forEach(p=>{
+    const m = CONFIG.meta[(p.src||"").split("/").pop()] || {};
+    const el = document.createElement("div"); el.className="item";
+    const media = p.type==="youtube"
+      ? `<div class="thumb" style="background-image:url(https://img.youtube.com/vi/${p.id}/hqdefault.jpg)"><div class="play"></div></div>`
+      : `<div class="thumb"><video src="${p.src}#t=0.6" muted loop playsinline preload="metadata"></video><div class="play"></div></div>`;
+    el.innerHTML = media + `<div class="info"><small>${labels[key]}</small>${m.handle?`<div class="credit">Réalisation pour : <a href="${m.platform==="tiktok"?"https://www.tiktok.com/@":"https://instagram.com/"}${m.handle}" target="_blank" rel="noopener" onclick="event.stopPropagation()">@${m.handle}</a>${m.followers?` · ${m.followers} sur TikTok`:""}</div>`:""}</div>`;
+    const v = el.querySelector("video");
+    if(v){ v.addEventListener("loadedmetadata",()=>{ if(v.videoHeight>v.videoWidth) el.classList.add("vert"); else if(v.videoHeight===v.videoWidth) el.classList.add("sq"); });
+      el.onmouseenter=()=>{v.play().catch(()=>{});el.querySelector(".play").style.opacity=0}; el.onmouseleave=()=>{v.pause();v.currentTime=.6;el.querySelector(".play").style.opacity=1}; }
+    p._el = el;
+    el.onclick = () => openModal(key, list.indexOf(p));
+    box.appendChild(el);
+  });
+});
+
+const modal = document.getElementById("modal"), frame = document.getElementById("frame"), mbox = modal.querySelector(".box");
+let cur = {key:null, idx:0};
+function openModal(key, idx){
+  const list = sections[key]; if(!list||!list.length) return;
+  cur = {key, idx:(idx+list.length)%list.length};
+  const p = list[cur.idx], el = p._el;
+  mbox.classList.toggle("vert", key==="reels" || !!(el && el.classList.contains("vert")));
+  if(p.type==="youtube"){ frame.className="frame"; frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`; }
+  else { frame.className="frame v"; frame.innerHTML = `<video src="${p.src}" controls autoplay playsinline></video>`; }
+  const vid = frame.querySelector("video");
+  if(vid && list.length>1) vid.onended = () => go(1);   // enchaîne automatiquement la vidéo suivante
+  document.getElementById("count").textContent = (cur.idx+1) + " / " + list.length;
+  const multi = list.length>1;
+  document.getElementById("prev").style.display = document.getElementById("next").style.display = multi ? "" : "none";
+  modal.classList.add("open");
+}
+const go = d => { if(modal.classList.contains("open")) openModal(cur.key, cur.idx+d); };
+document.getElementById("next").onclick = () => go(1);
+document.getElementById("prev").onclick = () => go(-1);
+function closeModal(){ modal.classList.remove("open"); frame.innerHTML=""; }
+document.getElementById("close").onclick = closeModal;
+modal.onclick = e => { if(e.target===modal || e.target.classList.contains("stage")) closeModal(); };
+addEventListener("keydown", e => {
+  if(e.key==="Escape") closeModal();
+  else if(e.key==="ArrowRight") go(1);
+  else if(e.key==="ArrowLeft") go(-1);
+});
+</script>
+</body>
+</html>
