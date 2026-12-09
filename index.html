@@ -16,6 +16,20 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
 section{padding:84px 0}
+.has-cat{position:relative;overflow-x:clip}
+.cat-lane{position:relative;height:84px;margin:6px 0 4px;pointer-events:none}
+.walker{position:absolute;left:0;bottom:0;width:130px;height:80px;opacity:0;will-change:transform;overflow:visible}
+.walker.go{opacity:1}
+.walker .leg{transform-box:fill-box;transform-origin:50% 8%;animation:step .62s ease-in-out infinite alternate;animation-play-state:paused}
+.walker .near.b,.walker .far.f{animation-direction:alternate-reverse}
+.walker .tail{transform-box:fill-box;transform-origin:100% 100%;animation:sway .62s ease-in-out infinite alternate;animation-play-state:paused}
+.walker .bob{animation:bob .31s ease-in-out infinite alternate;animation-play-state:paused}
+.walker.go .leg,.walker.go .tail,.walker.go .bob{animation-play-state:running}
+@keyframes step{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+@media(max-width:720px){.walker{width:100px;height:62px}.cat-lane{height:66px}}
+@media(prefers-reduced-motion:reduce){.cat-lane{display:none}}
 h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
 h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
 .sub{color:var(--muted);max-width:560px;margin-bottom:40px}
@@ -221,11 +235,25 @@ footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px;b
   </div>
 </div>
 
-<section id="ads">
+<section id="ads" class="has-cat">
   <div class="wrap">
     <span class="tag">📣 Publicités</span>
     <h2>Nos Ads 9:16 verticaux qui donnent envie</h2>
     <p class="sub">Des pubs au format vertical 9:16, pensées pour les Reels, TikTok et les Stories.</p>
+    <div class="cat-lane" aria-hidden="true">
+      <svg class="walker" viewBox="0 0 130 80" width="130" height="80">
+        <g class="bob">
+          <path class="tail" d="M26 38 C6 38 2 16 14 9" fill="none" stroke="#7c5cff" stroke-width="8" stroke-linecap="round"/>
+          <rect class="leg far b" x="30" y="50" width="9" height="26" rx="4.5" fill="#5b3de2"/>
+          <rect class="leg far f" x="78" y="50" width="9" height="26" rx="4.5" fill="#5b3de2"/>
+          <ellipse cx="58" cy="42" rx="37" ry="19" fill="#7c5cff"/>
+          <rect class="leg near b" x="38" y="50" width="9" height="26" rx="4.5" fill="#9a82ff"/>
+          <rect class="leg near f" x="70" y="50" width="9" height="26" rx="4.5" fill="#9a82ff"/>
+          <circle cx="100" cy="32" r="16" fill="#7c5cff"/>
+          <path d="M88 22 L90 5 L103 16 Z M109 16 L121 8 L117 27 Z" fill="#7c5cff" stroke="#7c5cff" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
     <div class="grid ads" data-section="ads"></div>
   </div>
 </section>
@@ -369,6 +397,24 @@ const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)
   return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}"><img src="photos/${t.handle}.jpg" alt="@${t.handle}" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='photos/${t.handle}.png'}else{this.outerHTML='<span class=ph>${ini}</span>'}"></span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
+// Petit chat violet qui traverse la page de gauche à droite quand on arrive sur « Nos Ads »
+(function(){
+  const lane = document.querySelector(".cat-lane"); if(!lane) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cat = lane.querySelector(".walker");
+  let running = false;
+  function walk(){
+    if(running) return; running = true;
+    const left = lane.getBoundingClientRect().left, w = cat.getBoundingClientRect().width;
+    const from = -left - w - 20, to = innerWidth - left + 20;
+    const dur = Math.max(4500, (to-from)/150*1000);        // environ 150 px par seconde
+    cat.classList.add("go");
+    cat.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:dur,easing:"linear",fill:"forwards"})
+      .onfinish = () => { cat.classList.remove("go"); running = false; };
+  }
+  new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) setTimeout(walk, 350); }),{threshold:.9}).observe(lane);
+})();
+
 // Défilement automatique lent, que l'on peut reprendre à la main (glisser, flèches, molette horizontale, doigt)
 (function(){
   const list = document.getElementById("trust"), track = list.firstElementChild;
