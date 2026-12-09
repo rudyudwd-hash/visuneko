@@ -356,7 +356,7 @@ const nb = f => { const n = parseFloat(String(f||"0").replace(",",".")); return 
 const trustChips = [...CONFIG.trust].sort((a,b)=>nb(b.followers)-nb(a.followers)).map(t=>{
   const tt = t.platform==="tiktok";
   const ini = t.handle.replace(/[^a-z0-9]/gi,"").slice(0,1).toUpperCase();
-  return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}"><img src="photos/${t.handle}.jpg" alt="@${t.handle}" loading="lazy" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='photos/${t.handle}.png'}else{this.outerHTML='<span class=ph>${ini}</span>'}"></span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
+  return `<a class="chip" href="${tt?"https://www.tiktok.com/@":"https://instagram.com/"}${t.handle}" target="_blank" rel="noopener"><span class="pf ${tt?"tt":""}"><img src="photos/${t.handle}.jpg" alt="@${t.handle}" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='photos/${t.handle}.png'}else{this.outerHTML='<span class=ph>${ini}</span>'}"></span><b>@${t.handle}</b>${t.followers?`<span class="num"><em>${t.followers}</em> abonnés</span>`:""}</a>`;
 }).join("");
 document.getElementById("trust").innerHTML = `<div class="trust-track">${trustChips}${trustChips.replace(/<a class="chip"/g,'<a class="chip" aria-hidden="true" tabindex="-1"')}</div>`;
 const sections = {};
